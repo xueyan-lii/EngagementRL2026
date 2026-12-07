@@ -1,0 +1,29 @@
+{
+ "schema": {
+  "strict": true,
+  "fields": {
+   "Problem": {
+    "type": "text",
+    "label": "Problem"
+   },
+   "Correct Answer": {
+    "type": "text",
+    "label": "Correct Answer"
+   },
+   "Chat A": {
+    "type": "text",
+    "label": "Chat A"
+   },
+   "Chat B": {
+    "type": "text",
+    "label": "Chat B"
+   },
+   "pair_id": {
+    "type": "metadata"
+   },
+   "batch": {
+    "type": "metadata"
+   }
+  }
+ }
+}

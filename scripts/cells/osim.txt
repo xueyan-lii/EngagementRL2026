@@ -1,0 +1,11 @@
+# Student: OSIM. Problems: OpenR1 test.
+# Format: name | tutor checkpoint | extra Hydra overrides
+tutorrl-7b | models/TutorRL-7B | ++generation.teacher_prompt_path=prompt_templates/teacher_prompt.txt '++manifest_ignore=[teacher_prompt]'
+socraticlm | models/SocraticLM-yarn16k | ++generation.teacher_prompt_path=prompt_templates/socracticlm/socraticlm_native.txt '++manifest_ignore=[teacher_prompt]'
+base-qwen3-8b | models/Qwen3-8B | '++teacher_model.vllm.chat_template_kwargs={enable_thinking: false}' ++teacher_model.vllm.thinking_budget=0
+v2-osim-w0.5 | runs/v2-osim-w0.5/best | '++teacher_model.vllm.chat_template_kwargs={enable_thinking: false}' ++teacher_model.vllm.thinking_budget=0
+v2-osim-w0 | runs/v2-osim-w0/best | '++teacher_model.vllm.chat_template_kwargs={enable_thinking: false}' ++teacher_model.vllm.thinking_budget=0
+v2-osim-w0.25 | runs/v2-osim-w0.25/best | '++teacher_model.vllm.chat_template_kwargs={enable_thinking: false}' ++teacher_model.vllm.thinking_budget=0
+v2-osim-w1 | runs/v2-osim-w1/best | '++teacher_model.vllm.chat_template_kwargs={enable_thinking: false}' ++teacher_model.vllm.thinking_budget=0
+v2-osim-winf | runs/v2-osim-winf/best | '++teacher_model.vllm.chat_template_kwargs={enable_thinking: false}' ++teacher_model.vllm.thinking_budget=0
+base-gpt-oss-20b | models/gpt-oss-20b | '++teacher_model.vllm.chat_template_kwargs={reasoning_effort: low}' ++teacher_model.vllm.temperature=0.6

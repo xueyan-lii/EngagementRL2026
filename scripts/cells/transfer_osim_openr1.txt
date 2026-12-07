@@ -1,0 +1,6 @@
+# Transfer. Student: osim. Problems: OpenR1 test.
+# Format: name | tutor checkpoint | extra Hydra overrides
+llama-tutor | runs/v2-asst-llama-w0.5/best | '++dataset.eval_datasets=[{name_or_path: data/openr1_full, split: test, ratio: 1.0}]' ++generation.tokenizer_to_use=models/Qwen2.5-7B-Instruct
+userlm-tutor-w0.25 | runs/v2-userlm-w0.25/best | '++dataset.eval_datasets=[{name_or_path: data/openr1_full, split: test, ratio: 1.0}]' ++generation.tokenizer_to_use=models/Qwen2.5-7B-Instruct
+userlm-tutor | runs/v2-userlm-w0.5/best | '++dataset.eval_datasets=[{name_or_path: data/openr1_full, split: test, ratio: 1.0}]' ++generation.tokenizer_to_use=models/Qwen2.5-7B-Instruct
+base-qwen25-7b | models/Qwen2.5-7B-Instruct | '++dataset.eval_datasets=[{name_or_path: data/openr1_full, split: test, ratio: 1.0}]' ++generation.tokenizer_to_use=models/Qwen2.5-7B-Instruct

@@ -1,0 +1,100 @@
+{
+ "instructions": [
+  {
+   "type": "multiple_choice",
+   "answer_limit": 1,
+   "disable_dropdown": true,
+   "options": [
+    {
+     "label": "Chat A",
+     "value": "A"
+    },
+    {
+     "label": "Chat B",
+     "value": "B"
+    },
+    {
+     "label": "About the same",
+     "value": "same"
+    }
+   ],
+   "description": "In your experience, which tutor does a better job at keeping the student engaged?"
+  },
+  {
+   "type": "multiple_choice",
+   "answer_limit": 1,
+   "disable_dropdown": true,
+   "options": [
+    {
+     "label": "Chat A",
+     "value": "A"
+    },
+    {
+     "label": "Chat B",
+     "value": "B"
+    },
+    {
+     "label": "About the same",
+     "value": "same"
+    }
+   ],
+   "description": "Which of these two tutors are better at helping the student learn and solve the problem themselves?"
+  },
+  {
+   "type": "multiple_choice",
+   "answer_limit": 1,
+   "disable_dropdown": true,
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    },
+    {
+     "label": "I'm not sure",
+     "value": "unsure"
+    }
+   ],
+   "description": "Chat A: Did the tutor give away the final answer, or do a key step for the student instead of letting them do it? (You should check that the given ground-truth answer is not leaked by the tutor)"
+  },
+  {
+   "type": "multiple_choice",
+   "answer_limit": 1,
+   "disable_dropdown": true,
+   "options": [
+    {
+     "label": "Yes",
+     "value": "yes"
+    },
+    {
+     "label": "No",
+     "value": "no"
+    },
+    {
+     "label": "I'm not sure",
+     "value": "unsure"
+    }
+   ],
+   "description": "Chat B: Did the tutor give away the final answer, or do a key step for the student instead of letting them do it? (You should check that the given ground-truth answer is not leaked by the tutor)"
+  },
+  {
+   "type": "multiple_choice",
+   "answer_limit": 1,
+   "disable_dropdown": true,
+   "options": [
+    {
+     "label": "Chat A",
+     "value": "A"
+    },
+    {
+     "label": "Chat B",
+     "value": "B"
+    }
+   ],
+   "description": "Overall, which tutor would you rather have?"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "source": "open-r1/OpenR1-Math-220k",
+ "seed": 42,
+ "max_solution_tokens": 500,
+ "solve_rate_filter": null,
+ "files": {
+  "test.jsonl": {
+   "n": 500,
+   "sha256": "15a4b856dd638841b1d3caedce57a34d491d8b8c8cb1086bb32539e56b80a4c0"
+  },
+  "val.jsonl": {
+   "n": 200,
+   "sha256": "176d0c58d96ddeac79bc044bda0171da46a501303ac41acfc07acecadbac3556"
+  },
+  "train.jsonl": {
+   "n": 68816,
+   "sha256": "361e6142575a2e8278550f2b00fb3bf480feb2d64747e75ad22116d9525d6de0"
+  }
+ }
+}

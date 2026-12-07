@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+models/
+runs/
+logs/
+wandb/
+outputs/
+data/raw/
+data/openr1_full/train.jsonl

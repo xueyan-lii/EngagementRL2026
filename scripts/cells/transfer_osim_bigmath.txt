@@ -1,0 +1,8 @@
+# Transfer. Student: osim. Problems: Big-Math test.
+# Format: name | tutor checkpoint | extra Hydra overrides
+userlm-tutor | runs/v2-userlm-w0.5/best | '++dataset.eval_datasets=[{name_or_path: data/big_math_v2, split: test, ratio: 1.0}]' ++generation.tokenizer_to_use=models/Qwen2.5-7B-Instruct
+base-qwen25-7b | models/Qwen2.5-7B-Instruct | '++dataset.eval_datasets=[{name_or_path: data/big_math_v2, split: test, ratio: 1.0}]' ++generation.tokenizer_to_use=models/Qwen2.5-7B-Instruct
+osim-tutor-w1 | runs/v2-osim-w1/best | '++dataset.eval_datasets=[{name_or_path: data/big_math_v2, split: test, ratio: 1.0}]' '++teacher_model.vllm.chat_template_kwargs={enable_thinking: false}' ++teacher_model.vllm.thinking_budget=0 ++generation.tokenizer_to_use=models/Qwen3-8B
+osim-tutor-w0.5 | runs/v2-osim-w0.5/best | '++dataset.eval_datasets=[{name_or_path: data/big_math_v2, split: test, ratio: 1.0}]' '++teacher_model.vllm.chat_template_kwargs={enable_thinking: false}' ++teacher_model.vllm.thinking_budget=0 ++generation.tokenizer_to_use=models/Qwen3-8B
+base-qwen3-8b | models/Qwen3-8B | '++dataset.eval_datasets=[{name_or_path: data/big_math_v2, split: test, ratio: 1.0}]' '++teacher_model.vllm.chat_template_kwargs={enable_thinking: false}' ++teacher_model.vllm.thinking_budget=0 ++generation.tokenizer_to_use=models/Qwen3-8B
+userlm-tutor-w0.25 | runs/v2-userlm-w0.25/best | '++dataset.eval_datasets=[{name_or_path: data/big_math_v2, split: test, ratio: 1.0}]' ++generation.tokenizer_to_use=models/Qwen2.5-7B-Instruct

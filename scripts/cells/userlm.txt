@@ -1,0 +1,16 @@
+# Student: UserLM. Problems: Big-Math test.
+# Format: name | tutor checkpoint | extra Hydra overrides
+base-qwen25-7b | models/Qwen2.5-7B-Instruct |
+v2-userlm-w0.5 | runs/v2-userlm-w0.5/best |
+v2-userlm-w0 | runs/v2-userlm-w0/best |
+v2-userlm-w0.25 | runs/v2-userlm-w0.25/best |
+v2-userlm-w1 | runs/v2-userlm-w1/best |
+v2-userlm-winf | runs/v2-userlm-winf/best |
+v2-userlm-abl-no-zero-padding | runs/v2-userlm-abl-no-zero-padding/best |
+v2-userlm-abl-no-trunc-zero | runs/v2-userlm-abl-no-trunc-zero/best |
+v2-userlm-abl-no-leak-gate | runs/v2-userlm-abl-no-leak-gate/best |
+v2-userlm-abl-judged-eng | runs/v2-userlm-abl-judged-eng/best |
+base-gpt-oss-20b | models/gpt-oss-20b | '++teacher_model.vllm.chat_template_kwargs={reasoning_effort: low}' ++teacher_model.vllm.temperature=0.6
+tutorrl-7b | models/TutorRL-7B | ++generation.teacher_prompt_path=prompt_templates/teacher_prompt.txt '++manifest_ignore=[teacher_prompt]'
+socraticlm | models/SocraticLM-yarn16k | ++generation.teacher_prompt_path=prompt_templates/socracticlm/socraticlm_native.txt '++manifest_ignore=[teacher_prompt,dataset_files]' '++dataset.eval_datasets=[{name_or_path: data/big_math_v2_solutions, split: test, ratio: 1.0}]'
+v2-asst-llama-w0.5 | runs/v2-asst-llama-w0.5/best |

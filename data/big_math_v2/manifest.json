@@ -1,0 +1,18 @@
+{
+ "source": "rd211/Big-Math-RL-Verified-Filtered",
+ "seed": 42,
+ "files": {
+  "train.jsonl": {
+   "n": 9777,
+   "sha256": "e9403d2e73b3e89b474e4e342f961f22b3940f7a8b8f87ca49cd8f11822b7064"
+  },
+  "val.jsonl": {
+   "n": 200,
+   "sha256": "863b22a7af6b25bd01dc84557404256233e7f9d930df544541a4d9dce8747398"
+  },
+  "test.jsonl": {
+   "n": 500,
+   "sha256": "f5349c8fd4f7a42768d62f95bb4ff672e59edfd733f0af0fde3365a470a71fff"
+  }
+ }
+}

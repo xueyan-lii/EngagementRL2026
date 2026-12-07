@@ -1,0 +1,171 @@
+{
+ "batch_items": [
+  {
+   "display_position": "intro",
+   "rows": [
+    {
+     "columns": [
+      {
+       "items": [
+        {
+         "type": "rich_text",
+         "content_format": "markdown",
+         "content": "One of the challenges in AI tutoring is that current tutor models are not very pedagogical, tend to give away answers to students too quickly, and are not very interesting. We are conducting research on whether we can build AI tutors that are pedagogical and can also keep the students engaged. In this context, you will read dialogues of LLM students with two tutor models and compare them.\n\nYou will answer four questions:\n\n1. In your experience, which tutor does a better job at keeping the student engaged?\n2. Which of these two tutors are better at helping the student learn and solve the problem themselves?\n3. Did the tutor give away the final answer, or do a key step for the student instead of letting them do it? (You should check that the given ground-truth answer is not leaked by the tutor)\n4. Overall, which tutor would you rather have?\n\n**Notes**\n\n- Each item shows one math problem, its correct final answer, and two chats (A and B) in which a tutor helps the same simulated student. You don't need to solve the problem yourself.\n- The student may leave the chat at any point. Judge only what the tutor writes.\n- A and B are shuffled on every item, so the same letter doesn't mean the same tutor."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "display_position": "body",
+   "rows": [
+    {
+     "columns": [
+      {
+       "items": [
+        {
+         "type": "dataset_field",
+         "field": "Problem"
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "type": "dataset_field",
+         "field": "Correct Answer"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "columns": [
+      {
+       "items": [
+        {
+         "type": "dataset_field",
+         "field": "Chat A"
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "type": "dataset_field",
+         "field": "Chat B"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "columns": [
+      {
+       "items": [
+        {
+         "type": "multiple_choice",
+         "answer_limit": 1,
+         "disable_dropdown": true,
+         "options": [
+          {
+           "label": "Chat A",
+           "value": "A"
+          },
+          {
+           "label": "Chat B",
+           "value": "B"
+          },
+          {
+           "label": "About the same",
+           "value": "same"
+          }
+         ],
+         "description": "In your experience, which tutor does a better job at keeping the student engaged?"
+        },
+        {
+         "type": "multiple_choice",
+         "answer_limit": 1,
+         "disable_dropdown": true,
+         "options": [
+          {
+           "label": "Chat A",
+           "value": "A"
+          },
+          {
+           "label": "Chat B",
+           "value": "B"
+          },
+          {
+           "label": "About the same",
+           "value": "same"
+          }
+         ],
+         "description": "Which of these two tutors are better at helping the student learn and solve the problem themselves?"
+        },
+        {
+         "type": "multiple_choice",
+         "answer_limit": 1,
+         "disable_dropdown": true,
+         "options": [
+          {
+           "label": "Yes",
+           "value": "yes"
+          },
+          {
+           "label": "No",
+           "value": "no"
+          },
+          {
+           "label": "I'm not sure",
+           "value": "unsure"
+          }
+         ],
+         "description": "Chat A: Did the tutor give away the final answer, or do a key step for the student instead of letting them do it? (You should check that the given ground-truth answer is not leaked by the tutor)"
+        },
+        {
+         "type": "multiple_choice",
+         "answer_limit": 1,
+         "disable_dropdown": true,
+         "options": [
+          {
+           "label": "Yes",
+           "value": "yes"
+          },
+          {
+           "label": "No",
+           "value": "no"
+          },
+          {
+           "label": "I'm not sure",
+           "value": "unsure"
+          }
+         ],
+         "description": "Chat B: Did the tutor give away the final answer, or do a key step for the student instead of letting them do it? (You should check that the given ground-truth answer is not leaked by the tutor)"
+        },
+        {
+         "type": "multiple_choice",
+         "answer_limit": 1,
+         "disable_dropdown": true,
+         "options": [
+          {
+           "label": "Chat A",
+           "value": "A"
+          },
+          {
+           "label": "Chat B",
+           "value": "B"
+          }
+         ],
+         "description": "Overall, which tutor would you rather have?"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

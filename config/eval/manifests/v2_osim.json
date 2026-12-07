@@ -1,0 +1,15 @@
+{
+ "dataset_files": {
+  "data/openr1_full:test": "15a4b856dd638841b1d3caedce57a34d491d8b8c8cb1086bb32539e56b80a4c0"
+ },
+ "problems_sha256": "020130952ca343a480dfbaf091f32283919ca21af2bb07ba6d7cec1c09b25b46",
+ "n_problems": 500,
+ "simulator": "osim",
+ "simulator_model": "osim-8b",
+ "persona": "ba48913c7aa371704a1918307c3fef10d4818baf70471b1b1e9a8ea7cfba9f95",
+ "teacher_prompt": "8dc10314d260ba98cf55f420f3bd7fc75db798fb79e434bd31669e1de80b4103",
+ "judge": "gpt-oss-20b",
+ "max_turns": 15,
+ "max_tokens_per_turn": 512,
+ "max_tokens_in_conversation": 12000
+}

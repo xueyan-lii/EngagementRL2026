@@ -1,0 +1,15 @@
+{
+ "dataset_files": {
+  "data/big_math_v2:test": "f5349c8fd4f7a42768d62f95bb4ff672e59edfd733f0af0fde3365a470a71fff"
+ },
+ "problems_sha256": "2fa3f91025adb840a5ec38edc691dfcf6f5b6e6d218138afcdb5b7e8fdca8b8c",
+ "n_problems": 500,
+ "simulator": "userlm",
+ "simulator_model": "UserLM-8b",
+ "persona": null,
+ "teacher_prompt": "8dc10314d260ba98cf55f420f3bd7fc75db798fb79e434bd31669e1de80b4103",
+ "judge": "gpt-oss-20b",
+ "max_turns": 15,
+ "max_tokens_per_turn": 512,
+ "max_tokens_in_conversation": 6000
+}

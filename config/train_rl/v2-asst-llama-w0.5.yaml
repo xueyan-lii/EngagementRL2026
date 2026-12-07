@@ -1,0 +1,117 @@
+simulator: osim
+persona_path: prompt_templates/personas/osim_disengaged.txt
+
+train:
+  number_of_problems_per_batch: 6
+  num_samples_per_problem: 8
+  per_device_train_batch_size: 1
+
+  learning_rate: 5e-7
+  beta: 0.001
+  mu: 1
+  max_steps: 600
+  optimizer: adamw_torch
+  gradient_checkpointing: true
+  save_policy_to_disk_every_n: 1
+  batch_size_ref_model: 1
+  per_turn_rewards: true
+  eval_every_n_steps: 20
+  early_stop_patience: 3
+  early_stop_min_delta: 0.0
+  early_stop_min_delta_se: 0.75
+  early_stop_ema_alpha: 0.7
+  early_stop_leak_slack: -1.0
+  early_stop_min_steps: 200
+  per_turn_min_group: 4
+  per_turn_baseline: index_padded
+
+teacher_model:
+  model_name_or_path: models/Qwen2.5-7B-Instruct
+  vllm:
+    temperature: 1.0
+    top_k: 50
+    top_p: 1.0
+    max_length: 16384
+    max_num_seqs: 64
+    gpu_memory_utilization: 0.80
+    gpu_ids: [0]
+    load_and_unload: false
+    enable_sleep_mode: false
+    use_v0: false
+    enforce_eager: true
+    thinking_budget: 0
+
+engagement_model:
+  model_name_or_path: models/Llama-3.1-8B-Instruct
+  vllm:
+    temperature: 1.0
+    top_p: 0.8
+    max_length: 16384
+    max_num_seqs: 32
+    gpu_memory_utilization: 0.36
+    gpu_ids: [3]
+    load_and_unload: false
+    enable_sleep_mode: false
+    use_v0: false
+    enforce_eager: true
+
+judge_model:
+  model_name_or_path: models/gpt-oss-20b
+  vllm:
+    temperature: 1.0
+    top_k: -1
+    top_p: 1.0
+    max_length: 16384
+    max_num_seqs: 32
+    gpu_memory_utilization: 0.38
+    gpu_ids: [3]
+    load_and_unload: false
+    enable_sleep_mode: false
+    use_v0: false
+    enforce_eager: false
+
+reward:
+  engagement_weight: 0.5
+  learning_weight: 1.0
+  score_engagement_judge: false
+  zero_reward_on_truncation: true
+  quit_surprisal_window: [0.1920, 2.4905]
+  quit_scope: turn
+  leak_gate_engagement: true
+  leak_multiplier: 1.0
+
+dataset:
+  max_train_examples: -1
+  train_datasets:
+    - name_or_path: data/big_math_v2
+      split: train
+      ratio: 1.0
+  eval_datasets:
+    - name_or_path: data/big_math_v2
+      split: val
+      ratio: 1.0
+  max_val_examples: -1
+
+generation:
+  tokenizer_to_use: models/Qwen2.5-7B-Instruct
+  max_turns: 15
+  max_tokens_per_turn: 512
+  max_tokens_in_conversation: 6000
+  max_tokens_per_judge_attempt: 1500
+  number_judge_attempts: 0
+  use_thinking: false
+  forced_conversation_type: guided
+  teacher_prompt_path: prompt_templates/teacher_prompt_no_end.txt
+  server_port: 8241
+  use_experimental_shared_memory: false
+
+logging:
+  wandb: true
+  wandb_project: engagement-rl
+  wandb_run_name: v2-asst-llama-w0.5
+  run_group: rerun-v2
+  wandb_tags: ["full", "assistant-student", "llama31-8b", "qwen25-7b", "bigmath", "gptoss-judge",
+               "quitsurprisal", "behavioural-engagement", "trunc-floor",
+               "padded-index-baseline"]
+  save_dir: runs/v2-asst-llama-w0.5
+  save_steps: 5
