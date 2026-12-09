@@ -1,4 +1,4 @@
-# EngagementRL
+# Optimizing Tutor LLMs for Pedagogy While Maintaining Student Engagement
 
 Code for training LLM math tutors with multi-turn reinforcement learning against
 simulated students that can lose interest and leave the conversation.
